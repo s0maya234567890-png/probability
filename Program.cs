@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 
@@ -125,9 +125,8 @@ class Program
 		//IQR
 		double iqr = Q3 - Q1;
 		Console.WriteLine("IQR = " + iqr);
-		//////double stdDev = variance;
 
-		////////Deviation
+		//////double stdDev = variance
 		//////for (int i = 0; i < n; i++)
 		//////{
 		//////	stdDev = 0.5 * (stdDev + variance / stdDev);
@@ -136,6 +135,7 @@ class Program
 		//////Console.WriteLine("stdDev = " + stdDev);
 		double stdDev = Math.Sqrt(variance);
 		Console.WriteLine("stdDev = " + stdDev);
+
 		double sumDeviations = 0;
 
 		for (int i = 0; i < data.Length; i++)
@@ -143,6 +143,28 @@ class Program
 			sumDeviations += (data[i] - mean);
 		}
 
+
+
 		Console.WriteLine("Sum of Deviations = " + sumDeviations);
+		
+
+
+		//second project
+
+
+		double lower = Q1 - 1.5 * iqr;
+		double upper = Q3 + 1.5 * iqr;
+		Console.WriteLine("\nOUTLIERS:");
+
+		for (int i = 0; i < n; i++)
+		{
+			if (data[i] < lower || data[i] > upper)
+				Console.WriteLine(data[i] + " → OUTLIER");
+			else
+				Console.WriteLine(data[i] + " → NORMAL");
+		}
 	}
+
+
+
 }
